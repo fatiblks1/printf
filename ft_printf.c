@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/23 11:56:39 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/11/23 13:11:19 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/11/23 14:42:52 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void printf_arg(char format,va_list arg,int *l)
 		puthexa(va_arg(arg,unsigned int),format,l);
 	else if(format == 'p'){
 		printf_str("0x", l);
-		puthexa((unsigned long)va_arg(arg, unsigned long long), 'x', l);
+		 puthexa(va_arg(arg, unsigned long), 'x', l);
 	}
 	else if(format == '%')
 		ft_putchar('%',l);
@@ -75,7 +75,7 @@ int ft_printf(const char *format, ...)
 int main()
 {
 	int a = 15;
-	ft_printf("%p %s",&a,"hhbkjda");
+	ft_printf("%p %s\n",&a,"hhbkjda");
+	
 }
-
 
