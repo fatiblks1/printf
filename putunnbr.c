@@ -6,9 +6,12 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/22 15:45:12 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/11/22 15:46:52 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/11/23 13:02:47 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+
+#include "ft_printf.h"
 
 void putunnbr(unsigned int nb,int *l)
 {
@@ -21,7 +24,7 @@ void putunnbr(unsigned int nb,int *l)
 	
 	else
 	{
-		putchar(nb + 48,l);
+		ft_putchar(nb + 48,l);
 	}
 
 }

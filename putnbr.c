@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/22 15:23:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/11/22 15:39:18 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/11/23 12:58:05 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,19 +23,19 @@ void putnbr(int nb,int *l)
 	else if(nb < 0)
 	{
 		nb *= -1;
-		putchar('-',l);
+		ft_putchar('-',l);
 	}
 	
 	if(nb > 9)
 	{
 		putnbr(nb / 10,l);
-		putchar((nb % 10) + 48,l);
+		ft_putchar((nb % 10) + 48,l);
 
 	}
 	
 	else
 	{
-		putchar(nb + 48,l);
+		ft_putchar(nb + 48,l);
 	}
 
 

@@ -6,13 +6,13 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/22 14:56:21 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/11/22 15:24:28 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/11/23 11:42:39 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void putchar(char c, int* l )
+void ft_putchar(char c, int* l )
 {
 	write(1,&c,1);
 	(*l)++;

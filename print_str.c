@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/22 15:11:51 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/11/22 15:24:13 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/11/23 12:46:52 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 void printf_str(char *str, int *l)
 {
 	int i;
+	if(!str)
+		write(1,"(null)",6);
 	i = 0;
 	while(str[i])
 	{
