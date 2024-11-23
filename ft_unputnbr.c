@@ -1,27 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_str.c                                        :+:      :+:    :+:   */
+/*   ft_unputnbr.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/22 15:11:51 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/11/23 12:46:52 by fbelkass         ###   ########.fr       */
+/*   Created: 2024/11/22 15:45:12 by fbelkass          #+#    #+#             */
+/*   Updated: 2024/11/23 17:58:58 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void printf_str(char *str, int *l)
+void	ft_unputnbr(unsigned int nb, int *l)
 {
-	int i;
-	if(!str)
-		write(1,"(null)",6);
-	i = 0;
-	while(str[i])
+	if (nb > 9)
 	{
-		write(1,&str[i],1);
-		i++;
+		ft_unputnbr(nb / 10, l);
+		ft_putchar((nb % 10) + 48, l);
 	}
-	(*l)++;
+	else
+	{
+		ft_putchar(nb + 48, l);
+	}
 }

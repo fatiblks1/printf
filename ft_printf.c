@@ -6,76 +6,60 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/23 11:56:39 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/11/23 14:42:52 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/11/23 17:49:33 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static void printf_arg(char format,va_list arg,int *l)
+static void	printf_arg(char format, va_list arg, int *l)
 {
-	
-	if(format == 'd' || format == 'i')
-		putnbr(va_arg(arg,int),l);
-	else if(format == 'c')
-		ft_putchar(va_arg(arg,int),l);
-	else if(format == 's')
-		printf_str(va_arg(arg,char*),l);
-	else if(format == 'u')
-		putunnbr(va_arg(arg,unsigned int),l);
-	else if(format == 'x' || format == 'X')
-		puthexa(va_arg(arg,unsigned int),format,l);
-	else if(format == 'p'){
-		printf_str("0x", l);
-		 puthexa(va_arg(arg, unsigned long), 'x', l);
+	if (format == 'd' || format == 'i')
+		ft_putnbr(va_arg(arg, int), l);
+	else if (format == 'c')
+		ft_putchar(va_arg(arg, int), l);
+	else if (format == 's')
+	{
+		if (!ft_putstr(va_arg(arg, char *), l))
+			ft_putstr("(null)", l);
 	}
-	else if(format == '%')
-		ft_putchar('%',l);
+	else if (format == 'u')
+		ft_unputnbr(va_arg(arg, unsigned int), l);
+	else if (format == 'x' || format == 'X')
+		ft_puthex(va_arg(arg, unsigned int), format, l);
+	else if (format == 'p')
+	{
+		ft_putstr("0x", l);
+		ft_puthex(va_arg(arg, unsigned long), 'x', l);
+	}
+	else if (format == '%')
+		ft_putchar('%', l);
 }
 
-
-int ft_printf(const char *format, ...)
-
+int	ft_printf(const char *format, ...)
 {
-	va_list arg;
-	
-	int l;
-	int i;
-	
+	va_list	arg;
+	int		l;
+	int		i;
 
+	if (write(1, "", 0) == -1)
+		return (-1);
 	l = 0;
 	i = 0;
-
-	
-	va_start(arg,format);
-	
-	while(format[i])
+	va_start(arg, format);
+	while (format[i])
 	{
-		if(format[i] == '%')
+		if (format[i] == '%')
 		{
-			
-				printf_arg(format[i + 1],arg,&l);
-				i++;
+			i++;
+			if (!format[i])
+				break ;
+			printf_arg(format[i], arg, &l);
 		}
-		else		
-			ft_putchar(format[i] , &l);
+		else
+			ft_putchar(format[i], &l);
 		i++;
-		l++;
-	
-		
 	}
-	
 	va_end(arg);
-	
-	return(l);
-
-	
+	return (l);
 }
-
-int main()
-{
-	int a = 15;
-	ft_printf("%p %s\n",&a,"hhbkjda");
-	
-}
-

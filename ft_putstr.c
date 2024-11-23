@@ -1,42 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   putnbr.c                                           :+:      :+:    :+:   */
+/*   ft_putstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/22 15:23:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/11/23 12:58:05 by fbelkass         ###   ########.fr       */
+/*   Created: 2024/11/22 15:11:51 by fbelkass          #+#    #+#             */
+/*   Updated: 2024/11/23 17:36:28 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void putnbr(int nb,int *l)
+int	ft_putstr(char *str, int *l)
 {
-	if(nb == -2147483648)
-	{
-		write(1,"-2147483648",11);
-		(*l) += 11;
-	}
-	
-	else if(nb < 0)
-	{
-		nb *= -1;
-		ft_putchar('-',l);
-	}
-	
-	if(nb > 9)
-	{
-		putnbr(nb / 10,l);
-		ft_putchar((nb % 10) + 48,l);
+	int	i;
 
-	}
-	
-	else
+	if (!str)
+		return (0);
+	i = 0;
+	while (str[i])
 	{
-		ft_putchar(nb + 48,l);
+		ft_putchar(str[i], l);
+		i++;
 	}
-
-
+	return (1);
 }
