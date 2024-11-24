@@ -4,6 +4,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 OBJ = $(SRC:.c=.o)
 RM = rm -f
+
+
 all: $(NAME)
 
 $(NAME) :	$(OBJ)
@@ -15,7 +17,7 @@ $(NAME) :	$(OBJ)
 clean : 
 	$(RM) $(OBJ)
 
-fclean :	$(OBJ)
+fclean :	clean
 	$(RM) $(NAME)
 
 re :	fclean all
